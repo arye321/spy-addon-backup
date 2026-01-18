@@ -8,9 +8,9 @@
 		<HighlightTexture file="Interface\CharacterFrame\BarFill.blp" alphaMode="ADD" setAllPoints="true" hidden="true"/>
 		<Scripts>
 			<OnLoad>
-				self:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+				self:RegisterForClicks("AnyUp", "AnyDown");
 				self:SetAttribute("type1", "macro");
-				self:SetAttribute("macrotext", "/targetexact nil");
+				self:SetAttribute("macrotext1", "/targetexact nil");
 			</OnLoad>
 			<OnEnter>
 				Spy:ShowTooltip(self, true);

@@ -904,11 +904,8 @@ function Spy:ButtonClicked(self, button)
 				else
 					Spy:ToggleIgnorePlayer(true, name)
 				end
-			else
-				if not InCombatLockdown() then
-					self:SetAttribute("macrotext", "/targetexact "..name)
-				end	
-			end
+			end 
+			-- targeting changed to secure 
 		elseif button == "RightButton" then
 			Spy:BarDropDownOpen(self)
 			CloseDropDownMenus(1)

@@ -347,6 +347,7 @@ function Spy_CreateBarDropdown(self, level)
 				info.arg1 = self.relativeTo.name
 				UIDropDownMenu_AddButton(info, level)
 			end
+			
 		elseif level == 2 then
 			local key = UIDROPDOWNMENU_MENU_VALUE["Key"]
 			info = UIDropDownMenu_CreateInfo()
@@ -892,6 +893,10 @@ function Spy:SetBar(num, name, desc, value, colorgroup, colorclass, tooltipData,
 
 	Row.LeftText:SetTextColor(Spy.db.profile.Colors.Bar["Bar Text"].r, Spy.db.profile.Colors.Bar["Bar Text"].g, Spy.db.profile.Colors.Bar["Bar Text"].b, opacity)
 	Row.RightText:SetTextColor(Spy.db.profile.Colors.Bar["Bar Text"].r, Spy.db.profile.Colors.Bar["Bar Text"].g, Spy.db.profile.Colors.Bar["Bar Text"].b, opacity)
+	if not InCombatLockdown() then
+		Row:SetAttribute("type1", "macro")
+		Row:SetAttribute("macrotext1", "/targetexact " .. name)
+	end
 end
 
 function Spy:AutomaticallyResize()
@@ -1056,6 +1061,10 @@ function Spy:ShowTooltip(self, show, id)
 		local unit = self.unit
 		local name = Spy.ButtonName[self.id] or unit.name
 		if name and name ~= "" then
+			if not InCombatLockdown() then
+				self:SetAttribute("type1", "macro")
+				self:SetAttribute("macrotext1", "/targetexact " .. name)
+			end
 			local titleText = Spy.db.profile.Colors.Tooltip["Title Text"]
 
 			if not Spy.db.profile.DisplayTooltipNearSpyWindow then
